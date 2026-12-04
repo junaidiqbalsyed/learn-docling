@@ -12,6 +12,7 @@ uv sync                              # install dependencies
 uv run python download_models.py     # fetch the models into models/ (about 1.3 GB, once)
 cp .env.example .env                 # fill in the <placeholders>
 docker compose up -d                 # local Qdrant
+uv run python download_models.py     # download the models
 ```
 
 Then open the notebooks from the project root with `.venv` as the kernel.
@@ -63,3 +64,6 @@ Open from the project root with `.venv` as the kernel. Run 07 before 08, and 08 
 | `RapidOcr` | OCR ([PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) models via [RapidOCR](https://github.com/RapidAI/RapidOCR)) | Apache 2.0 |
 
 The PDFs in `pdf/` are HDFC ERGO motor insurance policy wordings. They belong to the insurer and are included only as learning samples. This project is not affiliated with or endorsed by HDFC ERGO.
+
+## License
+The code and notebooks are released under the [MIT License](LICENSE). It does not cover the PDFs in `pdf/`, text quoted from them (in notebook outputs and `golden/`), or the downloaded models, which stay under their owners' terms.
