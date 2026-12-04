@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+.DS_Store
+outputs/
+# models are fetched with download_models.py
+models/*
+!models/.gitkeep

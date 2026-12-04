@@ -1,0 +1,25 @@
+[project]
+name = "learn-docling"
+version = "0.1.0"
+description = "Docling tutorial notebooks: PDF conversion, tables, chunking, Qdrant, RAG and evaluation"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "databricks-sdk>=0.172.0",
+    "deepeval>=4.3.7",
+    "docling>=2.156.0",
+    "docling-core[chunking-openai]>=2.109.0",
+    "ipykernel>=7.4.0",
+    "ipywidgets>=8.1.9",
+    "matplotlib>=3.11.2",
+    "onnxruntime>=1.32.0",
+    "openai>=3.63.0",
+    "pandas>=3.1.2",
+    "pdfplumber>=0.11.11",
+    "python-dotenv>=1.2.4",
+    "qdrant-client>=1.20.0",
+    "rapidocr>=3.10.0",
+]
+
+[tool.uv]
+package = false
