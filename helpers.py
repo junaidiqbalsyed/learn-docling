@@ -3,13 +3,23 @@
 import json
 import os
 import re
+import warnings
 import zlib
 from collections import Counter
 from pathlib import Path
 
 from dotenv import load_dotenv
+from transformers.utils import logging as transformers_logging
 
 load_dotenv(".env", override=True)
+
+# Progress bars are Jupyter widgets, which show as "Could not render content" in some editors.
+transformers_logging.disable_progress_bar()
+# Harmless warnings raised inside rapidocr and torch.
+warnings.filterwarnings("ignore", message=".*invalid escape sequence")
+warnings.filterwarnings("ignore", message="Using padding='same'")
+# Raised when a table header is too long to repeat on each chunk (explained in notebook-07).
+warnings.filterwarnings("ignore", message="Chunks prefix is too long")
 
 PDF_DIR = Path("pdf")
 MODELS_DIR = Path("models")
